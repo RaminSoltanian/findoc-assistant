@@ -4,6 +4,27 @@ Newest entries at the top.
 
 ---
 
+## 2026-11-29: M2 document Q&A (answers from PDFs with citations)
+
+**What I did:** Loaded 3 PDFs into PostgreSQL + pgvector (<N> chunks, 1,200 characters with 200 overlap). For each question, search finds the top 5 chunks and the model answers only from them, with citations (document and page). Ran the 20-question golden set with `run_eval.py`, graded every answer by hand, and scored it with RAGAS.
+
+**Result:**
+- **Manual score: 19/20** (M1: 13/20)
+- RAGAS: faithfulness 0.8926, context recall 0.9630
+- Automatic checks: topic 20/20, search found the right document 19/20
+
+**Fixed (N in M1, Y in M2):** q07, q10, q12, q14, q15, q16
+
+**Still wrong:**
+- q18 ($1M vs $1.5M): `retrieval_ok` = False. Search didn't bring any CMHC chunk, so the model only saw FCAC page 4 and answered "just under $1 million". The model followed the rules; search failed. Likely cause: the "Purchase Price / Lending Value" row lost its name in parsing, and the question doesn't use the words "LTV" or "1,500,000".
+
+**Other observations:**
+- q19, q20 (off-topic): topic was right, but the answer was "I couldn't find this in the documents." instead of a polite refusal. The "not found" rule won over the off-topic rule. Prompt fix for later.
+- q14 passed even though the table lost its column headers. The model got the values from the page text.
+- This is one run. With temperature 0.2, a re-run can change a few words.
+
+**Decision / next step:** M3: hybrid search (keywords + meaning), reranking and permissions, to fix search misses like q18.
+
 ## 2026-11-28: M2 in progress, parsing PDFs
 
 **What I did:** Added `parse_pdf()` to `app/ingest.py` and ran `scratch_parse.py` on cmhc-quick-reference.pdf, inside the `api` container.
