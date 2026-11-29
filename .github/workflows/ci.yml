@@ -9,6 +9,8 @@ jobs:
       LLM_BASE_URL: https://example.invalid/openai/v1/
       LLM_API_KEY: dummy
       LLM_MODEL: dummy
+      EMBED_MODEL: dummy
+      DATABASE_URL: postgresql://x:x@localhost:5432/x
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

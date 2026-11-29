@@ -6,8 +6,15 @@ services:
       POSTGRES_PASSWORD: findoc
       POSTGRES_DB: findoc
     ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
   api:
     build: .
     env_file: .env
+    environment:
+      DATABASE_URL: postgresql://findoc:findoc@db:5432/findoc
     ports: ["8000:8000"]
+    volumes: [".:/app"]
     depends_on: [db]
+
+volumes:
+  pgdata:
