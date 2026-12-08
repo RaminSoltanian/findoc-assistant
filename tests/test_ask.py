@@ -7,7 +7,7 @@ client = TestClient(main.app)
 FAKE = Answer(answer="25 years", confidence="high", topic="mortgage",
               citations=[Citation(source_doc="cmhc-quick-reference.pdf", page=2)])
 
-def no_search(question, k=5):
+def no_search(question, **kwargs):
     return []
 
 def test_health():

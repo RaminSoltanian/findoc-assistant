@@ -19,3 +19,10 @@ FEW_SHOT = [
     {"role": "assistant", "content": '{"answer": "Sorry, I can only help with banking and mortgage questions.", '
                                      '"confidence": "high", "topic": "out_of_scope", "source_ids": []}'},
 ]
+
+RERANK_PROMPT = """You rate how useful each numbered passage is for answering a question.
+Give every passage a score from 0 to 10:
+- 10: the passage directly answers the question
+- 5: the passage is related but only partly helps
+- 0: the passage is unrelated
+Judge only relevance to the question. Return one score for every passage."""

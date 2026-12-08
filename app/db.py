@@ -23,6 +23,15 @@ CREATE TABLE IF NOT EXISTS chunks (
 
 CREATE INDEX IF NOT EXISTS chunks_embedding_idx
     ON chunks USING hnsw (embedding vector_cosine_ops);
+
+-- M3: who may see each document
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS access_group TEXT NOT NULL DEFAULT 'public';
+
+-- M3: keyword search. tsv holds the words of each chunk, kept up to date by PostgreSQL
+ALTER TABLE chunks ADD COLUMN IF NOT EXISTS tsv TSVECTOR
+    GENERATED ALWAYS AS (to_tsvector('english', content)) STORED;
+
+CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (tsv);
 """
 
 def init_db():
